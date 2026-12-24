@@ -60,7 +60,7 @@ jobs:
 
   build-mac:
     needs: validate-source
-    runs-on: macos-latest
+    runs-on: macos-15
 
     steps:
       - name: Clone private repo
