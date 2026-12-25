@@ -163,9 +163,14 @@ jobs:
 
     steps:
       - name: Delete older releases
-        uses: dev-drprasad/delete-older-releases@v0.3.4
-        with:
-          keep_latest: 3
-          delete_tags: true
+        shell: bash
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Collect every page before deleting so pagination cannot skip releases.
+          tags=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq -r 'add | map(select(.draft == false)) | sort_by(.published_at, .id) | reverse | .[3:][].tag_name')
+          while IFS= read -r tag; do
+            [[ -n "$tag" ]] || continue
+            gh release delete --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes -- "$tag"
+          done <<< "$tags"
