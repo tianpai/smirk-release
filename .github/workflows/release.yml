@@ -33,13 +33,13 @@ jobs:
         run: |
           [[ "$SOURCE_REF" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::Supply the exact 40-character source commit SHA.'; exit 1; }
           [[ -n "$PRIVATE_REPO_TOKEN" ]] || { echo '::error::Set PRIVATE_REPO_TOKEN with read access to smirk.'; exit 1; }
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           repository: ${{ env.SOURCE_REPOSITORY }}
           ref: ${{ inputs.source_ref }}
           fetch-depth: 0
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Verify source tag and read release notes
@@ -64,13 +64,13 @@ jobs:
 
     steps:
       - name: Clone private repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.SOURCE_REPOSITORY }}
           ref: ${{ needs.validate-source.outputs.sha }}
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: "npm"
@@ -102,13 +102,13 @@ jobs:
 
     steps:
       - name: Clone private repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.SOURCE_REPOSITORY }}
           ref: ${{ needs.validate-source.outputs.sha }}
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: "npm"
